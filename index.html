@@ -1,52 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <title>CStudio — Online C Compiler</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>CStudio — Online C Compiler</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
+
+<div class="app-shell">
+
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">C</span><span>CStudio<span class="brand-dot">.</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <a class="nav-item active" href="#"><span>⌘</span> Compiler</a>
-      <a class="nav-item" href="#learn"><span>▤</span> Learn C</a>
-      <a class="nav-item" href="#examples"><span>◇</span> Examples</a>
-      <div class="side-card">
-        <div class="side-card-icon">✦</div>
-        <strong>Keep learning</strong>
-        <p>Small steps today. Big programs tomorrow.</p>
-        <a href="#learn">Explore C basics <span>↗</span></a>
-      </div>
-      <div class="sidebar-bottom"><span class="status-dot"></span> Ready to code <small>v1.0</small></div>
+
+        <a class="brand" href="#">
+            <span class="brand-mark">C</span>
+            <span>CStudio<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="nav-item active" href="#">
+            <span>⌘</span> Compiler
+        </a>
+
+        <a class="nav-item" href="#learn">
+            <span>▤</span> Learn C
+        </a>
+
+        <a class="nav-item" href="#examples">
+            <span>◇</span> Examples
+        </a>
+
+        <div class="side-card">
+            <div class="side-card-icon">✦</div>
+            <strong>Keep learning</strong>
+            <p>Small steps today. Big programs tomorrow.</p>
+            <a href="#learn">Explore C basics ↗</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Ready to code
+            <small>v1.0</small>
+        </div>
+
     </aside>
 
+
     <main class="main">
-      <header class="topbar">
-        <div><div class="eyebrow">YOUR ONLINE WORKSPACE</div><h1>C playground</h1></div>
-        <div class="top-actions"><span class="language-pill"><span class="green-dot"></span> C · GCC</span><button class="icon-button" id="themeBtn" title="Toggle theme">◐</button><div class="avatar">U</div></div>
-      </header>
 
-      <section class="welcome-row">
-        <div><h2>Write. Run. <span>Understand.</span></h2><p>A clean space to practise C programming, right in your browser.</p></div>
-        <div class="tip-chip">✧ <span>Tip: Start with <code>printf()</code></span></div>
-      </section>
+        <header class="topbar">
 
-      <section class="workspace">
-        <div class="editor-panel panel">
-          <div class="panel-head">
-            <div class="file-tab"><span class="file-icon">C</span> main.c <span class="unsaved" id="unsaved"></span></div>
-            <div class="editor-tools"><button id="resetBtn" class="text-button">↺ Reset</button><button id="copyBtn" class="text-button">▢ Copy</button></div>
-          </div>
-          <div class="editor-wrap">
-            <div class="line-numbers" id="lineNumbers">1</div>
-            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C code editor">#include &lt;stdio.h&gt;
+            <div>
+                <div class="eyebrow">YOUR ONLINE WORKSPACE</div>
+                <h1>C playground</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="language-pill">
+                    <span class="green-dot"></span>
+                    C · GCC
+                </span>
+
+                <div class="avatar">U</div>
+            </div>
+
+        </header>
+
+
+        <section class="welcome-row">
+
+            <div>
+                <h2>Write. Run. <span>Understand.</span></h2>
+                <p>A clean space to practise C programming, right in your browser.</p>
+            </div>
+
+            <div class="tip-chip">
+                ✧ <span>Tip: Start with <code>printf()</code></span>
+            </div>
+
+        </section>
+
+
+        <section class="workspace">
+
+            <div class="editor-panel panel">
+
+                <div class="panel-head">
+
+                    <div class="file-tab">
+                        <span class="file-icon">C</span>
+                        main.c
+                        <span class="unsaved" id="unsaved"></span>
+                    </div>
+
+                    <div class="editor-tools">
+                        <button id="resetBtn" class="text-button">↺ Reset</button>
+                        <button id="copyBtn" class="text-button">▢ Copy</button>
+                    </div>
+
+                </div>
+
+
+                <div class="editor-wrap">
+
+                    <div class="line-numbers" id="lineNumbers">1</div>
+
+                    <textarea
+                        id="code"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        aria-label="C code editor"
+                    >#include <stdio.h>
 
 int main() {
     printf("Hello, CStudio!\n");
@@ -54,38 +130,141 @@ int main() {
 
     return 0;
 }</textarea>
-          </div>
-          <div class="editor-foot"><span>● C17</span><span id="charCount">0 characters</span><span>UTF-8</span></div>
-        </div>
 
-        <div class="right-column">
-          <div class="run-card panel">
-            <div class="run-heading"><div><div class="eyebrow">EXECUTION</div><h3>Run your code</h3></div><span class="compile-icon">▶</span></div>
-            <p>Compile your C program and see the result below.</p>
-            <button class="run-button" id="runBtn"><span>▶</span> Run Code <kbd>⌘ ↵</kbd></button>
-            <div class="run-note"><span class="green-dot"></span> Powered by online GCC runtime</div>
-          </div>
-          <div class="input-card panel">
-            <div class="section-heading"><h3>Program input</h3><span>STDIN</span></div>
-            <textarea id="stdin" placeholder="Enter input for scanf() here..."></textarea>
-            <div class="small-help">If your program uses <code>scanf()</code>, type its input here.</div>
-          </div>
-          <div class="output-card panel">
-            <div class="section-heading"><h3>Output</h3><span id="runStatus" class="status-label">WAITING</span></div>
-            <pre id="output" aria-live="polite"><span class="muted-output">Your program output will appear here...</span></pre>
-            <div class="output-foot"><span id="execTime">No run yet</span><button id="clearOutput" class="text-button">Clear output</button></div>
-          </div>
-        </div>
-      </section>
+                </div>
 
-      <section class="bottom-grid" id="learn">
-        <div class="learn-card panel"><div class="learn-icon purple">⌘</div><div><div class="eyebrow">QUICK START</div><h3>New to C?</h3><p>Learn the basics: variables, data types, conditions and loops.</p><a href="#examples">Explore examples <span>→</span></a></div></div>
-        <div class="learn-card panel" id="examples"><div class="learn-icon mint">{ }</div><div><div class="eyebrow">CODE LIBRARY</div><h3>Try an example</h3><p>Load a beginner-friendly example into the editor.</p><div class="example-actions"><button data-example="hello">Hello world</button><button data-example="loop">For loop</button><button data-example="if">Even or odd</button></div></div></div>
-      </section>
-      <footer>Made for curious minds <span>·</span> CStudio</footer>
+
+                <div class="editor-foot">
+                    <span>● C17</span>
+                    <span id="charCount">0 characters</span>
+                    <span>UTF-8</span>
+                </div>
+
+            </div>
+
+
+            <div class="right-column">
+
+
+                <div class="run-card panel">
+
+                    <div class="run-heading">
+
+                        <div>
+                            <div class="eyebrow">EXECUTION</div>
+                            <h3>Run your code</h3>
+                        </div>
+
+                        <span class="compile-icon">▶</span>
+
+                    </div>
+
+                    <p>Compile your C program and see the result below.</p>
+
+                    <button class="run-button" id="runBtn">
+                        <span>▶</span>
+                        Run Code
+                        <kbd>⌘ ↵</kbd>
+                    </button>
+
+                    <div class="run-note">
+                        <span class="green-dot"></span>
+                        Powered by online GCC runtime
+                    </div>
+
+                </div>
+
+
+                <div class="input-card panel">
+
+                    <div class="section-heading">
+                        <h3>Program input</h3>
+                        <span>STDIN</span>
+                    </div>
+
+                    <textarea
+                        id="stdin"
+                        placeholder="Enter input for scanf() here..."
+                    ></textarea>
+
+                    <div class="small-help">
+                        If your program uses <code>scanf()</code>, type its input here.
+                    </div>
+
+                </div>
+
+
+                <div class="output-card panel">
+
+                    <div class="section-heading">
+                        <h3>Output</h3>
+                        <span id="runStatus" class="status-label">WAITING</span>
+                    </div>
+
+                    <pre id="output"><span class="muted-output">Your program output will appear here...</span></pre>
+
+                    <div class="output-foot">
+                        <span id="execTime">No run yet</span>
+                        <button id="clearOutput" class="text-button">Clear output</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="bottom-grid" id="learn">
+
+            <div class="learn-card panel">
+
+                <div class="learn-icon">⌘</div>
+
+                <div>
+                    <div class="eyebrow">QUICK START</div>
+                    <h3>New to C?</h3>
+                    <p>Learn the basics: variables, data types, conditions and loops.</p>
+                    <a href="#examples">Explore examples →</a>
+                </div>
+
+            </div>
+
+
+            <div class="learn-card panel" id="examples">
+
+                <div class="learn-icon">{ }</div>
+
+                <div>
+                    <div class="eyebrow">CODE LIBRARY</div>
+                    <h3>Try an example</h3>
+                    <p>Load a beginner-friendly example into the editor.</p>
+
+                    <div class="example-actions">
+                        <button data-example="hello">Hello world</button>
+                        <button data-example="loop">For loop</button>
+                        <button data-example="if">Even or odd</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Made for curious minds <span>·</span> CStudio
+        </footer>
+
     </main>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script src="script.js?v=3"></script>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
