@@ -1,12 +1,14 @@
+const API_KEY = 'PASTE_YOUR_API_KEY_HERE';
+
 const editor = document.getElementById('code');
 const output = document.getElementById('output');
 const runBtn = document.getElementById('runBtn');
 const lineNumbers = document.getElementById('lineNumbers');
 const statusLabel = document.getElementById('runStatus');
 const examples = {
-  hello: '#include <stdio.h>\n\nint main() {\n    printf("Hello, CStudio!\\\\n");\n    return 0;\n}',
-  loop: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("Number: %d\\\\n", i);\n    }\n    return 0;\n}',
-  if: '#include <stdio.h>\n\nint main() {\n    int number;\n    printf("Enter a number: ");\n    scanf("%d", &number);\n\n    if (number % 2 == 0) {\n        printf("Even\\\\n");\n    } else {\n        printf("Odd\\\\n");\n    }\n    return 0;\n}'
+  hello: '#include <stdio.h>\n\nint main() {\n    printf("Hello, CStudio!\\n");\n    return 0;\n}',
+  loop: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("Number: %d\\n", i);\n    }\n    return 0;\n}',
+  if: '#include <stdio.h>\n\nint main() {\n    int number;\n    printf("Enter a number: ");\n    scanf("%d", &number);\n\n    if (number % 2 == 0) {\n        printf("Even\\n");\n    } else {\n        printf("Odd\\n");\n    }\n    return 0;\n}'
 };
 const initialCode = editor.value.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 editor.value = initialCode;
@@ -45,10 +47,12 @@ async function runCode() {
   statusLabel.textContent = 'RUNNING'; statusLabel.className = 'status-label';
   const start = performance.now();
   try {
-    // Piston is a remote code execution service. Do not expose private data in code or stdin.
-    const response = await fetch('https://emkc.org/api/v2/piston/execute', {
+    const response = await fetch('https://onlinecompiler.io', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': API_KEY
+      },
       body: JSON.stringify({
         language: 'c',
         version: '10.2.0',
