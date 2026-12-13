@@ -1,5 +1,3 @@
-const API_KEY = 'PASTE_YOUR_API_KEY_HERE';
-
 const editor = document.getElementById('code');
 const output = document.getElementById('output');
 const runBtn = document.getElementById('runBtn');
@@ -47,28 +45,20 @@ async function runCode() {
   statusLabel.textContent = 'RUNNING'; statusLabel.className = 'status-label';
   const start = performance.now();
   try {
-    const response = await fetch('https://onlinecompiler.io', {
+    const response = await fetch('https://wandbox.org/api/compile.json', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': API_KEY
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        language: 'c',
-        version: '10.2.0',
-        files: [{name: 'main.c', content: source}],
-        stdin: document.getElementById('stdin').value,
-        compile_timeout: 10000,
-        run_timeout: 3000
+        compiler: 'gcc-head-c',
+        code: source,
+        stdin: document.getElementById('stdin').value
       })
     });
     if (!response.ok) throw new Error(`Compiler service returned HTTP ${response.status}`);
     const result = await response.json();
-    const compile = result.compile || {};
-    const run = result.run || {};
-    const text = [compile.output, run.output, run.stderr].filter(Boolean).join('\n').trim();
-    output.textContent = text || (result.message || 'Program finished with no output.');
-    if (compile.code !== 0 || run.code !== 0 || compile.stderr || run.stderr) {
+    const text = [result.compiler_message, result.program_message].filter(Boolean).join('\n').trim();
+    output.textContent = text || 'Program finished with no output.';
+    if (result.status !== '0' || result.compiler_error) {
       statusLabel.textContent = 'CHECK RESULT'; statusLabel.className = 'status-label error';
     } else {
       statusLabel.textContent = 'SUCCESS'; statusLabel.className = 'status-label success';
